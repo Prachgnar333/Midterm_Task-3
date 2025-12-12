@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.example.PrimaryController" spacing="10" style="-fx-background-color: #f5f5f5;">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <!-- Title -->
+    <Label text="Forbidden Words File Processor" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    <Separator/>
+
+    <!-- Forbidden Words Section -->
+    <VBox spacing="5">
+        <Label text="Forbidden Words:" style="-fx-font-weight: bold;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="loadWordsButton" text="Load from File" onAction="#loadForbiddenWords" 
+                    style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+            <Label text="(or enter words below, separated by spaces or new lines)"/>
+        </HBox>
+        <TextArea fx:id="forbiddenWordsArea" promptText="Enter forbidden words here..." 
+                  prefRowCount="4" wrapText="true"/>
+    </VBox>
+
+    <!-- Folder Selection Section -->
+    <VBox spacing="5">
+        <Label text="Source Folder:" style="-fx-font-weight: bold;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="folderPathField" promptText="Select folder to search..." 
+                       HBox.hgrow="ALWAYS" editable="false"/>
+            <Button fx:id="selectFolderButton" text="Browse..." onAction="#selectFolder"
+                    style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+        </HBox>
+    </VBox>
+
+    <!-- Output Folder Section -->
+    <VBox spacing="5">
+        <Label text="Output Folder:" style="-fx-font-weight: bold;"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="outputFolderField" promptText="Select output folder..." 
+                       HBox.hgrow="ALWAYS" editable="false"/>
+            <Button fx:id="selectOutputButton" text="Browse..." onAction="#selectOutputFolder"
+                    style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+        </HBox>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Control Buttons -->
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="startButton" text="Start Processing" onAction="#startProcessing" 
+                prefWidth="130" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button fx:id="pauseButton" text="Pause" onAction="#pauseProcessing" 
+                prefWidth="100" style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+        <Button fx:id="stopButton" text="Stop" onAction="#stopProcessing" 
+                prefWidth="100" style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
+    </HBox>
+
+    <!-- Progress Section -->
+    <VBox spacing="5">
+        <Label text="Overall Progress:" style="-fx-font-weight: bold;"/>
+        <ProgressBar fx:id="overallProgress" progress="0" prefWidth="Infinity"/>
+        <Label fx:id="filesProcessedLabel" text="Files processed: 0 / 0"/>
+        
+        <Label text="Current File Progress:" style="-fx-font-weight: bold;"/>
+        <ProgressBar fx:id="currentFileProgress" progress="0" prefWidth="Infinity"/>
+    </VBox>
+
+    <!-- Status -->
+    <Label fx:id="statusLabel" text="Ready to start..." style="-fx-font-style: italic;"/>
+
+    <Separator/>
+
+    <!-- Results Section -->
+    <VBox spacing="5" VBox.vgrow="ALWAYS">
+        <Label text="Results:" style="-fx-font-weight: bold;"/>
+        <TextArea fx:id="resultsArea" editable="false" prefRowCount="10" 
+                  wrapText="true" VBox.vgrow="ALWAYS" style="-fx-font-family: 'Courier New';"/>
+    </VBox>
+</VBox>
